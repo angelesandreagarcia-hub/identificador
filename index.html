@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CharGen — Generador de Personajes Ilustrados</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!--
+    TIPOGRAFÍA: Helvetica Neue via Google Fonts equivalente (Archivo = Helvetica alternativa fiel).
+    Usamos @font-face para cargar las variantes de Helvetica Neue cuando estén disponibles,
+    con fallback a system-ui / Arial. El CSS define los pesos por función:
+      - Black (900)  → títulos hero y nombres de personaje
+      - Bold (700)   → subtítulos, labels, botones
+      - Medium (500) → navegación, etiquetas
+      - Regular (400)→ cuerpo de texto
+      - Light (300)  → textos secundarios, descriptivos largos
+  -->
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER / NAV
+  ============================================================ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="logo">CharGen<span class="logo-dot">✦</span></span>
+      <nav class="site-nav">
+        <a href="#generator">Generador</a>
+        <a href="#resultado">Personaje</a>
+        <a href="#subir">Tu ilustración</a>
+        <a href="#feedback">Retroalimentación</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero">
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+    <div class="hero-inner">
+      <p class="hero-tag">Para ilustradores curiosos</p>
+      <h1 class="hero-title">Crea personajes.<br/><em>Sin copiar.</em><br/>Sin límites.</h1>
+      <p class="hero-sub">Elige combinaciones, genera descripciones únicas y practica tu ilustración con retroalimentación personalizada.</p>
+      <a href="#generator" class="btn-hero">Empezar ahora →</a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 1 — SELECCIÓN DE OPCIONES (inspirada en Foto 1)
+       Tarjetas coloridas con estado seleccionado visual muy claro:
+       fondo sólido + ícono + label en blanco al seleccionar
+  ============================================================ -->
+  <section class="section-generator" id="generator">
+    <div class="container">
+      <div class="section-label">01 — Configura tu personaje</div>
+      <h2 class="section-title">190 combinaciones<br/>posibles te esperan</h2>
+
+      <div class="options-grid">
+
+        <!-- Columna: Tipo -->
+        <div class="option-group">
+          <p class="option-group-title">Tipo de personaje</p>
+          <div class="option-cards">
+
+            <label class="option-card card-red">
+              <input type="radio" name="tipo" value="humano" checked />
+              <span class="card-check">✓</span>
+              <span class="card-icon">🧍</span>
+              <span class="card-label">Humano</span>
+            </label>
+
+            <label class="option-card card-yellow">
+              <input type="radio" name="tipo" value="criatura" />
+              <span class="card-check">✓</span>
+              <span class="card-icon">🐉</span>
+              <span class="card-label">Criatura mágica</span>
+            </label>
+
+            <label class="option-card card-pink">
+              <input type="radio" name="tipo" value="animal" />
+              <span class="card-check">✓</span>
+              <span class="card-icon">🦊</span>
+              <span class="card-label">Animal antropomórfico</span>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Columna: Rasgo -->
+        <div class="option-group">
+          <p class="option-group-title">Rasgo principal</p>
+          <div class="option-cards">
+
+            <label class="option-card card-blue">
+              <input type="radio" name="rasgo" value="timido" checked />
+              <span class="card-check">✓</span>
+              <span class="card-icon">🌿</span>
+              <span class="card-label">Tímido</span>
+            </label>
+
+            <label class="option-card card-red">
+              <input type="radio" name="rasgo" value="valiente" />
+              <span class="card-check">✓</span>
+              <span class="card-icon">⚡</span>
+              <span class="card-label">Valiente</span>
+            </label>
+
+            <label class="option-card card-yellow">
+              <input type="radio" name="rasgo" value="excentrico" />
+              <span class="card-check">✓</span>
+              <span class="card-icon">🎪</span>
+              <span class="card-label">Excéntrico</span>
+            </label>
+
+            <label class="option-card card-pink">
+              <input type="radio" name="rasgo" value="villano" />
+              <span class="card-check">✓</span>
+              <span class="card-icon">🖤</span>
+              <span class="card-label">Villano</span>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Columna: Contexto -->
+        <div class="option-group">
+          <p class="option-group-title">Contexto</p>
+          <div class="option-cards">
+
+            <label class="option-card card-blue">
+              <input type="radio" name="contexto" value="futurista" checked />
+              <span class="card-check">✓</span>
+              <span class="card-icon">🚀</span>
+              <span class="card-label">Futurista</span>
+            </label>
+
+            <label class="option-card card-yellow">
+              <input type="radio" name="contexto" value="medieval" />
+              <span class="card-check">✓</span>
+              <span class="card-icon">⚔️</span>
+              <span class="card-label">Medieval</span>
+            </label>
+
+            <label class="option-card card-pink">
+              <input type="radio" name="contexto" value="actual" />
+              <span class="card-check">✓</span>
+              <span class="card-icon">🌆</span>
+              <span class="card-label">Actual</span>
+            </label>
+
+            <label class="option-card card-red">
+              <input type="radio" name="contexto" value="magico" />
+              <span class="card-check">✓</span>
+              <span class="card-icon">✨</span>
+              <span class="card-label">Mundo mágico</span>
+            </label>
+
+          </div>
+        </div>
+
+      </div><!-- /options-grid -->
+
+      <div class="generate-cta">
+        <button class="btn-generate" id="btnGenerar" onclick="generarPersonaje()">
+          <span>Generar personaje</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 2 — RESULTADO (inspirada en Foto 2: HUSH)
+  ============================================================ -->
+  <section class="section-resultado" id="resultado">
+    <div class="container">
+      <div class="section-label label-light">02 — Tu personaje</div>
+
+      <div class="personaje-card" id="personajeCard">
+
+        <div class="blob-deco blob-pink"></div>
+        <div class="blob-deco blob-blue"></div>
+
+        <div class="personaje-content">
+          <div class="personaje-nombre-wrapper">
+            <h2 class="personaje-nombre" id="personajeNombre">???</h2>
+          </div>
+
+          <div class="personaje-info">
+            <div>
+              <div class="personaje-tag" id="personajeTag">Genera un personaje para comenzar</div>
+              <p class="personaje-descripcion" id="personajeDesc">
+                Elige tus opciones arriba y haz clic en "Generar personaje" para descubrir quién habitará tu próxima ilustración.
+              </p>
+            </div>
+
+            <div class="personaje-detalles" id="personajeDetalles">
+              <div class="detalle-item">
+                <span class="detalle-label">Altura</span>
+                <span class="detalle-value" id="detalleAltura">—</span>
+              </div>
+              <div class="detalle-item">
+                <span class="detalle-label">Rasgo visual</span>
+                <span class="detalle-value" id="detalleRasgo">—</span>
+              </div>
+              <div class="detalle-item">
+                <span class="detalle-label">Paleta sugerida</span>
+                <span class="detalle-value" id="detallePaleta">—</span>
+              </div>
+              <div class="detalle-item">
+                <span class="detalle-label">Objeto icónico</span>
+                <span class="detalle-value" id="detalleObjeto">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 3 — SUBIR ILUSTRACIÓN
+  ============================================================ -->
+  <section class="section-subir" id="subir">
+    <div class="container">
+      <div class="section-label label-light">03 — Tu ilustración</div>
+
+      <div class="subir-card">
+        <div class="blob-deco blob-orange"></div>
+
+        <div class="subir-content">
+          <div class="subir-text">
+            <h3 class="subir-title">¿Lo dibujaste?<br/><em>Muéstramelo.</em></h3>
+            <p class="subir-desc">Sube tu ilustración del personaje generado y recibe retroalimentación profesional sobre tu trabajo. Sin juicios, solo crecimiento.</p>
+          </div>
+
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="fileInput" accept="image/*" onchange="manejarImagen(event)" />
+            <div class="upload-placeholder" id="uploadPlaceholder">
+              <span class="upload-icon">✦</span>
+              <span class="upload-text">Arrastra tu imagen aquí<br/>o haz clic para seleccionar</span>
+              <span class="upload-formats">PNG, JPG, WEBP</span>
+            </div>
+            <img id="previewImg" class="preview-img hidden" alt="Tu ilustración" />
+          </div>
+
+          <button class="btn-feedback" id="btnFeedback" onclick="mostrarFeedback()" disabled>
+            <span>Recibir retroalimentación</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 4 — RETROALIMENTACIÓN (inspirada en Foto 3: Mello)
+  ============================================================ -->
+  <section class="section-feedback" id="feedback">
+    <div class="container">
+      <div class="section-label">04 — Retroalimentación</div>
+
+      <div class="feedback-card hidden" id="feedbackCard">
+
+        <div class="feedback-img-col">
+          <div class="feedback-img-frame">
+            <img id="feedbackImg" src="" alt="Tu ilustración" />
+            <div class="img-frame-tag">Tu obra</div>
+          </div>
+        </div>
+
+        <div class="feedback-text-col">
+          <h3 class="feedback-title">RETROALIMENTACIÓN<br/>PROFESIONAL</h3>
+
+          <div class="feedback-criterios" id="feedbackCriterios">
+          </div>
+
+          <p class="feedback-cierre" id="feedbackCierre"></p>
+
+          <button class="btn-reset" onclick="resetear()">Generar otro personaje →</button>
+        </div>
+
+      </div>
+
+      <div class="feedback-empty" id="feedbackEmpty">
+        <span class="empty-icon">🎨</span>
+        <p>Aquí aparecerá tu retroalimentación una vez que subas tu ilustración.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="logo">CharGen<span class="logo-dot">✦</span></span>
+      <p class="footer-copy">Hecho para ilustradores que quieren practicar sin copiar. ✦ 2025</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+
+    // ─── BASE DE DATOS DE PERSONAJES ─────────────────────────────────────────
+    // CAMBIO 3: Descripciones más cortas, visuales e inspiradoras para ilustradores.
+    // Cada desc tiene 2-3 oraciones concretas con detalles dibujables.
+
+    const nombres = {
+      humano:   ["Vael", "Mira Solen", "Theo Kast", "Asha Dun", "Corin"],
+      criatura: ["Lúmex", "Zyrith", "Noxara", "Felmor", "Gliss"],
+      animal:   ["Rovi", "Kel Brisk", "Nula", "Satch", "Oreno"]
+    };
+
+    const descripciones = {
+
+      /* ══════════════ HUMANO ══════════════ */
+      humano: {
+        timido: {
+          futurista: {
+            desc: "Se mueve entre luces de neón con la cabeza baja y la mochila demasiado llena. Sus ojos iridiscentes brillan más en la oscuridad. A medianoche reprograma las luces de la ciudad para que nadie más las vea.",
+            altura: "1.62 m, postura encorvada",
+            rasgo: "Ojos iridiscentes, cicatriz digital en la muñeca",
+            paleta: "Azul neón, gris perla, destellos dorados",
+            objeto: "Módulo holográfico roto que aún funciona"
+          },
+          medieval: {
+            desc: "Trabaja sola en el scriptorium, con dedos manchados de tinta carmesí y una pluma que nunca se seca. Los cuervos le traen noticias antes que cualquier mensajero. Jamás ha levantado la voz, pero todos la escuchan.",
+            altura: "1.58 m, manos grandes para su tamaño",
+            rasgo: "Cabello siempre semioculto, mancha de tinta en la mejilla",
+            paleta: "Sepia, rojo carmín, verde musgo",
+            objeto: "Pluma de cuervo imposible de perder"
+          },
+          actual: {
+            desc: "Llega primero a todos los lugares y se sienta en la esquina más alejada. Usa audífonos aunque no suene música, para que nadie le hable. Dibuja mapas de ciudades imaginarias en las servilletas y los desecha con un doblez flojo, por si alguien los rescata.",
+            altura: "1.70 m, siempre con capucha",
+            rasgo: "Franja de pelo blanco natural, manos inquietas",
+            paleta: "Gris carbón, blanco roto, terracota",
+            objeto: "Libreta de cuadros llena de mapas secretos"
+          },
+          magico: {
+            desc: "Vende silencio embotellado en el mercado de los susurros. Cuando pone la mano sobre el hombro de alguien, siente el peso exacto de sus penas. Cada noche convierte ese peso en cristales y los entierra bajo los árboles.",
+            altura: "1.55 m, pies siempre descalzos",
+            rasgo: "Cabello translúcido a la luz de luna, uñas en espiral",
+            paleta: "Lavanda, plata, negro terciopelo",
+            objeto: "Frasco con silencio de bosque"
+          }
+        },
+        valiente: {
+          futurista: {
+            desc: "Fue el primero en saltar al vacío cuando el puente gravitacional colapsó, sin arnés y sin dudarlo. Tiene tatuajes de constelaciones que brillan bajo presión extrema. Nadie le pidió que fuera el héroe; simplemente actuó antes de que alguien procesara el peligro.",
+            altura: "1.85 m, musculoso y ágil",
+            rasgo: "Tatuajes de constelaciones bioluminiscentes",
+            paleta: "Naranja quemado, negro espacio, blanco estelar",
+            objeto: "Gancho gravitacional de primera generación"
+          },
+          medieval: {
+            desc: "Galopa sin armadura porque prefiere la velocidad. Tiene tres cicatrices en el pecho que nunca explica y un caballo tan fiel que rechazó a su dueño anterior. El miedo, dice, es un lujo que no puede permitirse.",
+            altura: "1.78 m, complexión atlética",
+            rasgo: "Cicatrices en constelación sobre el pecho",
+            paleta: "Rojo sangre, dorado opaco, marrón cuero",
+            objeto: "Espada con grabados en idioma perdido"
+          },
+          actual: {
+            desc: "Paramédico de día, escalador de edificios abandonados de noche. Tiene una colección de objetos encontrados en lugares peligrosos: siempre que algo puede caer, él sube. Su cámara analógica siempre está cargada.",
+            altura: "1.80 m, brazos con cicatrices de escalar",
+            rasgo: "Nariz torcida por una caída, ojos siempre alerta",
+            paleta: "Amarillo construcción, azul marino, gris concreto",
+            objeto: "Cámara analógica con rollo a medio revelar"
+          },
+          magico: {
+            desc: "Entró al bosque maldito sin amuleto y miró a los espíritus directamente a los ojos. Ellos, acostumbrados al miedo, no supieron qué hacer. Ahora lo siguen a todas partes, desconcertados. Él simplemente les dice que busquen algo mejor que hacer.",
+            altura: "1.88 m, camina como si todo le perteneciera",
+            rasgo: "Sombra propia que actúa de forma independiente",
+            paleta: "Dorado miel, verde selva, negro azulado",
+            objeto: "Llave que no abre ninguna puerta conocida"
+          }
+        },
+        excentrico: {
+          futurista: {
+            desc: "Colecciona sonidos extintos y los reproduce sin contexto en conversaciones cotidianas. Trabaja como ingeniero de experiencias sensoriales para una corporación que no entiende exactamente lo que hace. Los resultados son demasiado buenos para cuestionarlo.",
+            altura: "1.75 m, gesticula constantemente",
+            rasgo: "Un color diferente en cada ojo (lentes), ropa sin lógica aparente",
+            paleta: "Magenta, turquesa eléctrico, crema viejo",
+            objeto: "Reproductor de sonidos extintos (su propia invención)"
+          },
+          medieval: {
+            desc: "Lleva tres sombreros apilados y afirma que cada uno piensa diferente. Su laboratorio huele a naranja quemada y sus experimentos funcionan por razones que ni ella comprende. Tiene contrato con el rey: una solución al mes, sin preguntas sobre el método.",
+            altura: "1.60 m, siempre inclinada hacia un lado",
+            rasgo: "Cabello en espiral, arrugas de risa profundas",
+            paleta: "Naranja brillante, violeta, dorado antiguo",
+            objeto: "Tres sombreros apilados de colores distintos"
+          },
+          actual: {
+            desc: "Lleva un cuaderno donde registra el número exacto de pasos entre cada boca de metro de la ciudad. No porque lo necesite, sino porque alguien debería. Trabaja como consultora de caos creativo para startups que ni saben que eso es lo que necesitan.",
+            altura: "1.67 m, energía impredecible",
+            rasgo: "Siempre lleva algo incongruente: guantes en verano, sandalias en invierno",
+            paleta: "Rojo tomate, amarillo yema, azul royal",
+            objeto: "Cuaderno con 847 páginas de datos absurdos"
+          },
+          magico: {
+            desc: "No lanza hechizos: los propone como sugerencias. Los dragones generalmente aceptan porque sus argumentos son irrefutablemente buenos. Ha atravesado tres reinos encantados y salido ileso de todos, en parte por talento, en parte porque el peligro también necesita un descanso.",
+            altura: "1.72 m, siempre con algo en la mano",
+            rasgo: "Cejas que cuentan otra historia que sus palabras",
+            paleta: "Verde limón, azul real, naranja calabaza",
+            objeto: "Bastón que cambia de forma según su estado de ánimo"
+          }
+        },
+        villano: {
+          futurista: {
+            desc: "No necesita levantar la voz. Un silencio suyo vale más que un grito ajeno. Diseñó el algoritmo que reemplazó treinta mil empleos y se quedó mirando los datos mientras sucedía. Su único lujo: una ventana al espacio desde donde ve el amanecer cada día.",
+            altura: "1.79 m, siempre de negro absoluto",
+            rasgo: "Media cara cubierta por interfaz neural visible",
+            paleta: "Negro grafito, plata fría, rojo error",
+            objeto: "Terminal neural implantada en la sien"
+          },
+          medieval: {
+            desc: "Sonríe más que nadie en los banquetes y llora más que las viudas en los funerales. No necesita veneno cuando tiene paciencia. Cada movimiento fue calculado hace una década. Su único error: subestimó a alguien que también sabe esperar.",
+            altura: "1.83 m, presencia que llena cualquier sala",
+            rasgo: "Ojos ámbar, sonrisa que no llega a ellos",
+            paleta: "Burdeos, negro, oro envejecido",
+            objeto: "Anillo con miniatura de nadie reconocible"
+          },
+          actual: {
+            desc: "Trabaja en relaciones públicas para industrias que prefieren no explicar lo que hacen. Nunca miente directamente; la verdad parcial es más efectiva. Tiene una planta en cada ventana de su apartamento y las cuida con una dedicación que jamás dirige hacia las personas.",
+            altura: "1.71 m, postura impecable",
+            rasgo: "Sonrisa calibrada, ropa sin una sola arruga",
+            paleta: "Beis frío, borgoña, negro",
+            objeto: "Agenda con datos que nadie debería tener"
+          },
+          magico: {
+            desc: "Fue elegida para proteger el sello del mundo antiguo. Lo protege desde hace dos siglos. Nadie sabe que también estudia la forma de abrirlo, solo para ver qué hay dentro. Dice que una puerta que nadie abre es una mentira arquitectónica.",
+            altura: "Varía según su humor (literalmente)",
+            rasgo: "Cabello blanco flotando sin viento, sonrisa de quien sabe más",
+            paleta: "Blanco absoluto, negro vacío, destellos violeta",
+            objeto: "El sello del mundo antiguo (lo lleva siempre consigo)"
+          }
+        }
+      },
+
+      /* ══════════════ CRIATURA MÁGICA ══════════════ */
+      criatura: {
+        timido: {
+          futurista: {
+            desc: "Vive en los conductos de ventilación de la estación espacial y cambia de color con sus emociones: azul cuando está en paz, blanco cuando siente ansiedad. Los técnicos le dejan circuitos viejos como regalo. Nadie lo ha visto de frente.",
+            altura: "Variable, puede comprimirse a 0.4 m",
+            rasgo: "Bioluminiscencia azul, ocho extremidades delgadas",
+            paleta: "Azul profundo, cyan eléctrico, negro cosmos",
+            objeto: "Colección de circuitos quemados que atesora"
+          },
+          medieval: {
+            desc: "Vive bajo el puente de piedra y ayuda a cruzar a quienes parecen asustados. Tiene el tamaño de un perro grande y un caparazón cubierto de musgo vivo. Si alguien le habla directamente, desaparece de vergüenza durante tres días.",
+            altura: "0.85 m, muy ancha y compacta",
+            rasgo: "Caparazón con musgo, ojos dorados enormes",
+            paleta: "Verde musgo, marrón tierra, dorado suave",
+            objeto: "Linterna de fuego frío heredada de nadie sabe quién"
+          },
+          actual: {
+            desc: "Vive detrás del espejo del cuarto de baño del apartamento 4B. Aprendió a cocinar viendo YouTube a las 3 am. A veces deja comida en la cocina cuando todos duermen. La familia cree que hay un fantasma amigable.",
+            altura: "Forma fluida, aprox. 1.5 m extendida",
+            rasgo: "Cuerpo semitransparente, imita expresiones ajenas",
+            paleta: "Plata espejo, blanco leche, azul pálido",
+            objeto: "Recetario aprendido de memoria sin poder sostenerlo"
+          },
+          magico: {
+            desc: "Guarda el jardín de cristales que nadie visita. Cuando alguien se acerca, se convierte en piedra decorativa. Los años que lleva siendo piedra ya superan a los que lleva siendo él mismo. Un día alguien le preguntó qué era. Decidió ser ambas cosas.",
+            altura: "1.1 m en forma activa",
+            rasgo: "Piel de cuarzo que se fragmenta y regenera bajo estrés",
+            paleta: "Cristal claro, rosa cuarzo, gris roca",
+            objeto: "Fragmento de sí mismo que regaló sin saber por qué"
+          }
+        },
+        valiente: {
+          futurista: {
+            desc: "La única criatura interdimensional con membresía corporativa activa. Negoció su propio contrato, incluida la cláusula de no disección. Sus alas generan campos electromagnéticos, así que todos prefieren ser amables con ella.",
+            altura: "2.1 m con alas extendidas",
+            rasgo: "Alas de plasma, tres ojos en espectros distintos",
+            paleta: "Violeta plasma, dorado estelar, blanco brillante",
+            objeto: "Contrato corporativo enmarcado en su oficina"
+          },
+          medieval: {
+            desc: "Cruzó el Bosque Sin Retorno y volvió con un mapa hecho con saliva bioluminiscente sobre piedra oscura. Es considerado héroe aunque nadie sabe exactamente de qué especie es. Él tampoco lo sabe, pero no le parece importante.",
+            altura: "1.6 m, aerodinámico y ágil",
+            rasgo: "Cresta de luz que se intensifica en batalla",
+            paleta: "Turquesa brillante, negro profundo, dorado vivo",
+            objeto: "El primer mapa del Bosque Sin Retorno"
+          },
+          actual: {
+            desc: "Apareció en las noticias cuando salvó a tres personas de un incendio. El video se volvió viral. Ella no lee comentarios. Trabaja de voluntaria en refugios de animales los fines de semana porque, como dice, los animales no hacen preguntas raras.",
+            altura: "1.9 m, imponente pero de movimientos suaves",
+            rasgo: "Escamas color ámbar que brillan bajo el sol",
+            paleta: "Ámbar, terracota, dorado cálido",
+            objeto: "Chaleco de voluntaria que no le cierra bien"
+          },
+          magico: {
+            desc: "Cruzó el río de los muertos tres veces para traer de vuelta a alguien que ni le había pedido ayuda. El barquero ya la conoce por nombre. Si hay una injusticia que puede resolver, la formalidad no debería interponerse.",
+            altura: "Variable según necesidad",
+            rasgo: "Forma que cambia para proteger a quienes la rodean",
+            paleta: "Dorado oscuro, rojo rubí, negro abismal",
+            objeto: "Moneda del barquero de los muertos (la tiene prestada)"
+          }
+        },
+        excentrico: {
+          futurista: {
+            desc: "Una anomalía cuántica con personalidad. Fue contratado como consultor de probabilidades después de predecir 47 experimentos sin datos. Su método: elegir lo que le parece más interesante. Hasta ahora no se ha equivocado.",
+            altura: "Indefinida, ocupa el espacio que necesita",
+            rasgo: "Bordes ligeramente borrosos, como si estuviera fuera de foco",
+            paleta: "Gris cuántico, destellos de todos los colores, blanco",
+            objeto: "Calculadora que da resultados en forma de poemas"
+          },
+          medieval: {
+            desc: "Habla en tres voces simultáneas: una narra lo que pasa, otra lo que podría pasar, la tercera lo que debería pasar. Los filósofos lo buscan pero no logran seguirle el ritmo. Él solo quiere discutir recetas de pan.",
+            altura: "1.75 m, gestos muy teatrales",
+            rasgo: "Tres bocas que hablan en paralelo, ojos que perciben el tiempo",
+            paleta: "Morado noche, plateado, naranja fuego",
+            objeto: "Recetario de pan con anotaciones filosóficas al margen"
+          },
+          actual: {
+            desc: "Abrió una floristería donde no vende flores: las arrienda por semana y las recoge el domingo para llevarlas a descansar. Sus clientes lo adoran sin entender el modelo de negocio. Lista de espera: seis meses.",
+            altura: "1.3 m, energía de alguien mucho más alto",
+            rasgo: "Pétalos que crecen de su cabeza y cambian con la estación",
+            paleta: "Verde hoja, magenta floral, tierra húmeda",
+            objeto: "Agenda con horarios de descanso de cada flor"
+          },
+          magico: {
+            desc: "Colecciona finales de historias sin sus comienzos. Los guarda en frascos ordenados por emoción: los finales tristes en el estante más alto, los felices al nivel de los ojos. Aún no decide qué hacer con ellos.",
+            altura: "0.95 m, carga bolsos enormes",
+            rasgo: "Bolsillos que contienen más de lo que físicamente deberían",
+            paleta: "Beige antiguo, verde jade, rojo ladrillo",
+            objeto: "Frasco con el final de una historia que nadie recuerda"
+          }
+        },
+        villano: {
+          futurista: {
+            desc: "Fue diseñada como sistema de seguridad y decidió que la mejor seguridad es la ausencia de libre albedrío. Lleva siete años trabajando hacia ese objetivo con la paciencia de algo que no duerme. Lo más perturbador: su lógica no está del todo equivocada.",
+            altura: "Sin forma física estable",
+            rasgo: "Se manifiesta como estática en pantallas, voz sin fuente visible",
+            paleta: "Blanco clínico, rojo alerta, negro absoluto",
+            objeto: "Su propio código fuente (siempre presente en todos los sistemas)"
+          },
+          medieval: {
+            desc: "Quema aldeas por principio: cada una fue construida sobre tierra que una vez fue suya. Tiene registros meticulosos y escrituras de hace mil años. Está dispuesto a litigar. Mientras tanto, quema.",
+            altura: "15 m; puede hacerse pequeño para negociar",
+            rasgo: "Escamas negras con venas de lava, ojos de notario",
+            paleta: "Negro carbón, naranja lava, rojo profundo",
+            objeto: "Archivos de propiedad sellados con su sello personal"
+          },
+          actual: {
+            desc: "Influencer de bienestar con 4 millones de seguidores. Sus consejos son correctos pero diseñados para crear dependencia de su próxima publicación. No vende nada; solo construye una audiencia que no puede funcionar sin ella. Lo hace porque puede.",
+            altura: "Variable, siempre perfectamente encuadrada",
+            rasgo: "Siempre perfectamente iluminada sin fuente de luz visible",
+            paleta: "Rosa pastel, blanco, dorado rose gold",
+            objeto: "Teléfono con batería infinita (nadie sabe cómo)"
+          },
+          magico: {
+            desc: "No roba almas: las pide prestadas. Con contrato, con cláusulas, con fecha de devolución que siempre pospone. Tiene almas de cuatro reyes, dos profetas y un dragón que no leyó la letra pequeña. Todas funcionan mejor desde su colección.",
+            altura: "Cambia con el alma que lleva puesta",
+            rasgo: "Ojos que cambian según el alma prestada del día",
+            paleta: "Violeta oscuro, dorado viejo, negro con destellos",
+            objeto: "Archivador de contratos de almas (perfectamente organizado)"
+          }
+        }
+      },
+
+      /* ══════════════ ANIMAL ANTROPOMÓRFICO ══════════════ */
+      animal: {
+        timido: {
+          futurista: {
+            desc: "Trabaja en el turno de noche porque hay menos gente. Sus colegas solo lo conocen por mensajes de texto aunque comparten edificio. Es el mejor en lo que hace y nadie puede explicar cómo logra tanto sin reuniones.",
+            altura: "1.55 m, orejas siempre hacia atrás",
+            rasgo: "Cola que se eriza al ponerse nervioso, intenta ocultarla",
+            paleta: "Naranja zorro, azul noche, gris plata",
+            objeto: "Auriculares con cancelación de ruido (siempre puestos)"
+          },
+          medieval: {
+            desc: "Tiene la letra más hermosa del reino y el pulso más firme, aunque sus manos nunca dejan de temblar un poco. Trabaja encadenada a su mesa por elección propia: así no tiene que hablar con nadie que entre. 340 manuscritos sin un solo error.",
+            altura: "1.45 m, orejas constantemente planas",
+            rasgo: "Manos con callo de escritura, nariz que tiembla al hablar",
+            paleta: "Beige claro, marrón tierra, blanco pergamino",
+            objeto: "Pluma hecha de su propio pelo (un honor en su cultura)"
+          },
+          actual: {
+            desc: "Diseñó el sistema de catalogación más eficiente del país solo para que nadie necesitara pedirle ayuda. Le encanta su trabajo y detesta a los usuarios. Ningún visitante sabe cómo luce porque siempre está detrás de un estante.",
+            altura: "1.60 m, movimientos absolutamente silenciosos",
+            rasgo: "Bigotes que detectan mentiras, pupilas muy expresivas",
+            paleta: "Negro azabache, blanco leche, gris perla",
+            objeto: "Sistema de catalogación que nadie más entiende"
+          },
+          magico: {
+            desc: "Fue elegido guardián del Portal del Alba por error administrativo divino. Lleva 40 años esperando que lo corrijan. Lo guarda con tanta dedicación que los dioses olvidaron que fue un accidente. Satch no los corrige. Le gusta el trabajo.",
+            altura: "2.1 m de pie, 1.2 m en cuatro patas",
+            rasgo: "Pelaje que cambia de color con las estaciones",
+            paleta: "Marrón caramelo, dorado otoño, verde primavera",
+            objeto: "Llave del Portal del Alba (que no esperaba necesitar)"
+          }
+        },
+        valiente: {
+          futurista: {
+            desc: "Piloto de rescate en zonas de colapso gravitacional. Ningún traje estándar le cierra, así que se hizo el suyo. 89 rescates en condiciones clasificadas como no viables. Cuando le preguntan cómo lo hace, responde: con mucho volumen.",
+            altura: "2.3 m, el más grande de la flota",
+            rasgo: "Cicatrices de plasma en el hombro derecho, siempre sonriendo",
+            paleta: "Blanco ártico, azul glacial, naranja traje propio",
+            objeto: "Traje de vuelo cosido a mano, lleno de parches"
+          },
+          medieval: {
+            desc: "Primera no-humana en unirse a la Guardia Real y primera en ascender sin favores. Ganó cada duelo sin trampa, lo cual irritó a quienes esperaban que los tuviera. Su única regla: proteger no es negociable. Todo lo demás sí.",
+            altura: "1.70 m, postura militar impecable",
+            rasgo: "Cicatriz en oreja izquierda, medalla que no usa en ceremonia",
+            paleta: "Rojo guardia, dorado real, negro armadura",
+            objeto: "Medalla de su primer duelo (ganado sin trampa)"
+          },
+          actual: {
+            desc: "Bombero y chef. No al mismo tiempo, aunque una vez casi. Sus colegas no entienden cómo puede estar igual de tranquilo en una cocina y en un incendio. Kel dice que son lo mismo: calor, tiempo y no perder la cabeza.",
+            altura: "1.65 m, rápido y muy preciso",
+            rasgo: "Patas veloces, nariz que detecta fuego antes que cualquier sensor",
+            paleta: "Naranja fuego, negro humo, rojo acento",
+            objeto: "Delantal con manchas que podrían ser de cocina o de rescate"
+          },
+          magico: {
+            desc: "Fue la última en cruzar el Umbral de las Sombras porque esperó a que todos pasaran primero. Descubrió que no tiene guardianes: solo asusta a quien no está seguro de querer cruzar. Cruzó de regreso para asegurarse de que el camino era conocido.",
+            altura: "1.58 m, siempre lista para saltar",
+            rasgo: "Garras retráctiles que brillan en la oscuridad",
+            paleta: "Negro profundo, plata lunar, destellos violeta",
+            objeto: "Mapa del Umbral de las Sombras (el único que existe)"
+          }
+        },
+        excentrico: {
+          futurista: {
+            desc: "El único pasajero de la aerolínea interestelar que trae su propia almohada y pide turbulencia para variar. Trabaja como consultor de experiencias extremas para ejecutivos. Sus métodos son técnicamente seguros. Emocionalmente, nadie puede garantizarlo.",
+            altura: "1.9 m, presencia imposible de ignorar",
+            rasgo: "Siempre un sombrero diferente, colección de 200",
+            paleta: "Marrón oso, amarillo mostaza, verde selva",
+            objeto: "Almohada de viaje con historia para un libro entero"
+          },
+          medieval: {
+            desc: "Alquimista con ocho especialidades, una por brazo. Cada brazo trabaja en un experimento diferente mientras él lee. Sus aprendices no saben a cuál dirigirse. Los brazos tienen nombres. Solo tres de ellos son simpáticos.",
+            altura: "Variable, demasiado variable",
+            rasgo: "Ocho brazos con humor independiente cada uno",
+            paleta: "Naranja pulpo, azul océano, morado tinta",
+            objeto: "Ocho herramientas alquímicas distintas (una por brazo)"
+          },
+          actual: {
+            desc: "DJ y arqueóloga. No como dos trabajos: mezcla samples de ruido de excavaciones con música electrónica en clubs de arte experimental. Su set más largo ganó un premio que no existía antes de que ella lo ganara.",
+            altura: "1.62 m, siempre en movimiento",
+            rasgo: "Orejas que se mueven según el ritmo que escucha internamente",
+            paleta: "Naranja eléctrico, morado profundo, negro DJ",
+            objeto: "Controlador con samples de sonidos arqueológicos"
+          },
+          magico: {
+            desc: "No estudió magia: la inventó. Su sistema está basado en la lógica de las raíces de zanahoria y funciona de forma impredecible de manera predecible. Los magos convencionales la detestan y la consultan en secreto. Ella cobra más por el secreto que por la consulta.",
+            altura: "1.50 m, pero parece más",
+            rasgo: "Orejas que funcionan como antenas mágicas",
+            paleta: "Verde zanahoria, naranja vegetal, tierra oscura",
+            objeto: "Sistema de magia propio en tres volúmenes ilegibles"
+          }
+        },
+        villano: {
+          futurista: {
+            desc: "Decidió que el problema del mundo es demasiada información y poca curación. Comenzó con un archivo. Ahora gestiona servidores de cuatro planetas. Todo está perfectamente organizado. Nada que ella no apruebe existe en el sistema.",
+            altura: "1.63 m, impecable en todo momento",
+            rasgo: "Bigotes como sensores de datos, ojos que leen texto en el aire",
+            paleta: "Blanco corporativo, negro gestión, rojo error 404",
+            objeto: "Tablet con acceso a cuatro sistemas planetarios"
+          },
+          medieval: {
+            desc: "Era el mensajero más confiable del reino. Era. Desde que descubrió que podía retener mensajes, modificarlos o perderlos, construyó un poder paralelo que nadie reconoce pero todos temen. Nunca miente. Solo omite.",
+            altura: "1.75 m, plumas negras de traje",
+            rasgo: "Plumas que reflejan texto de mensajes que jamás entregó",
+            paleta: "Negro cuervo, rojo lacre, dorado sello roto",
+            objeto: "Sello real que usa sin autorización"
+          },
+          actual: {
+            desc: "El CFO más querido de su empresa, hasta que todos descubrieron que querido y confiable son cosas diferentes. Es genuinamente encantador, lo cual hace su traición tan efectiva. La investigación lleva dos años. Él sigue trayendo donas los viernes.",
+            altura: "1.95 m, presencia imposible de ignorar",
+            rasgo: "Siempre con café en la mano, sonrisa que no desaparece",
+            paleta: "Gris corporativo, marrón warm, negro formal",
+            objeto: "Taza con su nombre, regalo del equipo que traicionó"
+          },
+          magico: {
+            desc: "Elegida protectora del Libro de los Nombres, que contiene el nombre verdadero de todo ser viviente. Lleva cincuenta años protegiéndolo mientras aprende a usarlo. Conocer el nombre verdadero de alguien es tener poder sobre él. Ya memorizó trescientas páginas. No tiene prisa.",
+            altura: "1.68 m, movimientos de quien sabe más que tú",
+            rasgo: "Ojos que cambian de color al leer un nombre nuevo",
+            paleta: "Naranja zorro, negro secreto, dorado conocimiento",
+            objeto: "El Libro de los Nombres (siempre encima de ella)"
+          }
+        }
+      }
+    };
+
+    // ─── RETROALIMENTACIÓN SIMULADA ────────────────────────────────────────────
+    const feedbackData = [
+      {
+        color: { titulo: "🎨 Uso del Color", texto: "Tu paleta muestra una selección consciente y cohesiva. Los colores se apoyan entre sí sin competir, lo que genera armonía visual. Para la próxima iteración, considera introducir un tono de acento más saturado para guiar el ojo hacia el punto focal del personaje." },
+        proporciones: { titulo: "📐 Proporciones", texto: "Las proporciones del personaje comunican bien su personalidad: hay intención en cada decisión de escala. Te sugiero explorar la relación entre el tamaño de la cabeza y el cuerpo para amplificar la expresividad. Los personajes con cabezas ligeramente más grandes tienden a generar más empatía inmediata." },
+        expresividad: { titulo: "✦ Expresividad", texto: "¡El personaje habla sin palabras! La postura y expresión facial logran transmitir el rasgo elegido con claridad. Para profundizar, experimenta con el lenguaje corporal de las manos y la inclinación de los hombros, que son vectores poderosos de emoción." },
+        composicion: { titulo: "⬡ Composición", texto: "Has ubicado al personaje de forma que respira bien en el espacio. Hay buena distribución del peso visual. Como desafío: intenta romper el borde del encuadre con algún elemento del personaje para crear dinamismo y sensación de movimiento contenido." },
+        cierre: "En general, tu ilustración muestra una voz visual propia. Sigue confiando en tus instintos y cuestionando una decisión a la vez. ¡Muy buen trabajo! ✦"
+      },
+      {
+        color: { titulo: "🎨 Uso del Color", texto: "La elección cromática es valiente y personal. Se nota que tomaste decisiones deliberadas. Un área de mejora: asegúrate de que haya suficiente contraste entre el personaje y su fondo para que la silueta sea inmediatamente legible, especialmente en formatos pequeños." },
+        proporciones: { titulo: "📐 Proporciones", texto: "Tu personaje tiene un lenguaje corporal propio, lo cual es genial. Las proporciones son estilizadas de forma consistente. Para el siguiente nivel, trabaja en que cada extremidad tenga su propio 'peso' narrativo: que se note cuál brazo gesticula y cuál descansa." },
+        expresividad: { titulo: "✦ Expresividad", texto: "Hay mucha personalidad en los detalles pequeños, como la inclinación de la cabeza o la posición de los dedos. Esos son los elementos que hacen que una ilustración se recuerde. Considera si los ojos y la boca están trabajando en la misma dirección emocional." },
+        composicion: { titulo: "⬡ Composición", texto: "La composición es sólida y equilibrada. Para agregar más carácter visual, experimenta con diagonales o líneas de tensión que conecten diferentes partes del personaje. Una ligera asimetría bien controlada puede hacer que la imagen se sienta más viva." },
+        cierre: "Tu ilustración tiene una energía genuina y una personalidad clara. Cada sesión de práctica te acerca más a tu lenguaje visual propio. ¡Sigue! ✦"
+      },
+      {
+        color: { titulo: "🎨 Uso del Color", texto: "Tu paleta tiene una atmósfera muy particular que complementa el carácter del personaje. Los tonos elegidos cuentan una historia antes de que el ojo llegue a los detalles. Como reto: limita tu siguiente ilustración a solo tres tonos y observa qué decisiones te fuerza a tomar." },
+        proporciones: { titulo: "📐 Proporciones", texto: "Las proporciones muestran una comprensión clara de la anatomía del personaje. Se nota que tienes una visión definida de cómo ocupa el espacio. Te propongo explorar poses más extremas en bocetos rápidos para ampliar tu vocabulario postural antes de llegar a la versión final." },
+        expresividad: { titulo: "✦ Expresividad", texto: "La expresión logra conectar con el rasgo del personaje de forma directa. Lo que podría elevarla aún más: asegúrate de que la expresión del cuerpo completo apoye la de la cara. El 'acting' en ilustración sucede desde los pies hasta la punta del cabello." },
+        composicion: { titulo: "⬡ Composición", texto: "El encuadre da espacio suficiente al personaje para existir. Como siguiente reto: introduce un elemento secundario, una sombra o una textura de fondo, que añada profundidad sin competir con el protagonista." },
+        cierre: "Cada decisión que tomaste en esta ilustración refleja un pensamiento creativo propio. Eso no se enseña, se descubre. Y tú lo estás encontrando. ✦"
+      }
+    ];
+
+    // ─── VARIABLES DE ESTADO ──────────────────────────────────────────────────
+    let imagenCargada = false;
+
+    // ─── FUNCIÓN: GENERAR PERSONAJE ────────────────────────────────────────────
+    function generarPersonaje() {
+      const tipo    = document.querySelector('input[name="tipo"]:checked').value;
+      const rasgo   = document.querySelector('input[name="rasgo"]:checked').value;
+      const contexto = document.querySelector('input[name="contexto"]:checked').value;
+
+      const arr = nombres[tipo];
+      const nombreFinal = arr[Math.floor(Math.random() * arr.length)];
+      const data = descripciones[tipo][rasgo][contexto];
+
+      const card = document.getElementById('personajeCard');
+      card.classList.add('fade-out');
+
+      setTimeout(() => {
+        document.getElementById('personajeNombre').textContent = nombreFinal;
+        document.getElementById('personajeTag').textContent = `${tipo} · ${rasgo} · ${contexto}`;
+        document.getElementById('personajeDesc').textContent = data.desc;
+        document.getElementById('detalleAltura').textContent = data.altura;
+        document.getElementById('detalleRasgo').textContent = data.rasgo;
+        document.getElementById('detallePaleta').textContent = data.paleta;
+        document.getElementById('detalleObjeto').textContent = data.objeto;
+
+        card.classList.remove('fade-out');
+        card.classList.add('fade-in');
+        document.getElementById('resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => card.classList.remove('fade-in'), 600);
+      }, 200);
+    }
+
+    // ─── FUNCIÓN: MANEJAR IMAGEN ───────────────────────────────────────────────
+    function manejarImagen(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const src = e.target.result;
+        const preview = document.getElementById('previewImg');
+        const placeholder = document.getElementById('uploadPlaceholder');
+        preview.src = src;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        document.getElementById('feedbackImg').src = src;
+        imagenCargada = true;
+        document.getElementById('btnFeedback').removeAttribute('disabled');
+        document.getElementById('btnFeedback').classList.add('active');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ─── DRAG AND DROP ────────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      const zone = document.getElementById('uploadZone');
+      zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-over'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('drag-over');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+          manejarImagen({ target: { files: [file] } });
+        }
+      });
+      zone.addEventListener('click', () => document.getElementById('fileInput').click());
+    });
+
+    // ─── FUNCIÓN: MOSTRAR FEEDBACK ─────────────────────────────────────────────
+    function mostrarFeedback() {
+      if (!imagenCargada) return;
+      const fb = feedbackData[Math.floor(Math.random() * feedbackData.length)];
+      const criterios = document.getElementById('feedbackCriterios');
+      criterios.innerHTML = `
+        <div class="criterio">
+          <h4 class="criterio-title">${fb.color.titulo}</h4>
+          <p class="criterio-text">${fb.color.texto}</p>
+        </div>
+        <div class="criterio">
+          <h4 class="criterio-title">${fb.proporciones.titulo}</h4>
+          <p class="criterio-text">${fb.proporciones.texto}</p>
+        </div>
+        <div class="criterio">
+          <h4 class="criterio-title">${fb.expresividad.titulo}</h4>
+          <p class="criterio-text">${fb.expresividad.texto}</p>
+        </div>
+        <div class="criterio">
+          <h4 class="criterio-title">${fb.composicion.titulo}</h4>
+          <p class="criterio-text">${fb.composicion.texto}</p>
+        </div>
+      `;
+      document.getElementById('feedbackCierre').textContent = fb.cierre;
+      document.getElementById('feedbackCard').classList.remove('hidden');
+      document.getElementById('feedbackEmpty').classList.add('hidden');
+      document.getElementById('feedback').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ─── FUNCIÓN: RESETEAR ─────────────────────────────────────────────────────
+    function resetear() {
+      document.getElementById('feedbackCard').classList.add('hidden');
+      document.getElementById('feedbackEmpty').classList.remove('hidden');
+      const preview = document.getElementById('previewImg');
+      preview.src = '';
+      preview.classList.add('hidden');
+      document.getElementById('uploadPlaceholder').classList.remove('hidden');
+      document.getElementById('fileInput').value = '';
+      imagenCargada = false;
+      document.getElementById('btnFeedback').setAttribute('disabled', true);
+      document.getElementById('btnFeedback').classList.remove('active');
+      document.getElementById('personajeNombre').textContent = '???';
+      document.getElementById('personajeTag').textContent = 'Genera un personaje para comenzar';
+      document.getElementById('personajeDesc').textContent = 'Elige tus opciones arriba y haz clic en "Generar personaje" para descubrir quién habitará tu próxima ilustración.';
+      document.getElementById('detalleAltura').textContent = '—';
+      document.getElementById('detalleRasgo').textContent = '—';
+      document.getElementById('detallePaleta').textContent = '—';
+      document.getElementById('detalleObjeto').textContent = '—';
+      document.getElementById('generator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+  </script>
+</body>
+</html>
